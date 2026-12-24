@@ -655,6 +655,26 @@ const PROJECTS=[
   stack:['n8n','AI Agents','Tool Calling','HubSpot','Google Sheets','WhatsApp','Telegram','JavaScript','Prompt Engineering'],
   repo:'https://github.com/MahmoudElnahal/fana-ai-lead-qualification'},
 
+ {id:'stamp',c:'c-pink',cats:['agents','auto'],kick:'AI agent · Luxury retail · Concept demo',
+  title:'STAMP: trilingual AI concierge (concept demo)',
+  sum:'A concept demo for a pre-owned luxury boutique. An AI concierge answers in English, French and Arabic from a product sheet, and turns interest into a confirmed request by chat or form. Independent work, not an official STAMP service.',
+  met:['3','languages, with every price in a reply checked by code against the sheet'],
+  flow:['Chat / Form','AI reads','Code searches','AI writes','Code checks','Email + Sheet'],
+  steps:[['Understanding','The model turns each message into strict JSON: piece, size, colour, budget and intent.'],['Search in code','Plain code matches colour names, sizes and sold pieces against the product sheet.'],['Grounded reply','The model writes the answer only from the rows that were found.'],['Guardrails','Code removes any price that is not in the sheet, and blocks a false "you are registered".'],['Confirmed request','The client checks a summary and confirms. The team gets an email and a row in a sheet.']],
+  wins:['No invented prices and no false bookings, covered by 11 tests','A sold piece becomes a sourcing request instead of a lost client','One flow across chat and form'],
+  stack:['n8n','AI Agents','OpenAI','Structured Outputs','Guardrails','Multilingual Chat','Google Sheets','Brevo','Gmail','Webhooks','JavaScript','Prompt Engineering'],
+  repo:'https://github.com/MahmoudElnahal/stamp-concierge-demo'},
+
+ {id:'skylife',c:'c-blue',cats:['agents','auto'],kick:'AI agent · Travel · Concept demo',
+  title:'Saeed: AI travel assistant for Sky Life (concept demo)',
+  sum:'A concept demo for a travel agency. Saeed chats in Emirati Arabic or English on the web and on Telegram, voice notes included, registers trip requests and alerts the sales team. Independent work, not an official company service.',
+  met:['3','ways in (web chat, Telegram, form) that share one lead sheet and CRM'],
+  flow:['Web / Telegram / Form','AI assistant','Booking rules','HubSpot + Sheets','Smart alerts'],
+  steps:[['Three channels','Web chat, a Telegram bot with voice notes, and a trip request form.'],['Natural collection','The assistant suggests packages and collects destination, date, travellers and contact one question at a time.'],['Rules in code','Code decides when a request is complete, gives it a reference and handles changes and cancellations.'],['CRM sync','Contacts and deals go to HubSpot, and every message is logged in Google Sheets.'],['Smart alerts','The manager gets an email when a client is upset, asks for a person or makes a large booking.']],
+  wins:['Voice notes answered like text','Changes stay on the same request, covered by 9 tests','Upset clients reach a person'],
+  stack:['n8n','AI Agents','OpenAI','Structured Outputs','Guardrails','Multilingual Chat','Speech to Text','Telegram','HubSpot','Google Sheets','Gmail','Webhooks','JavaScript'],
+  repo:'https://github.com/MahmoudElnahal/skylife-travel-assistant-demo'},
+
  {id:'unistep-leads',c:'c-amber',cats:['auto','agents'],kick:'Client work · Saudi Arabia',
   title:'UniStep: lead intelligence & email marketing engine',
   sum:'Scrapes decision-maker data from charity websites, classifies leads with AI, and runs tracked email sequences across 16 templates. Open, click and bounce events advance or halt each lead automatically.',
@@ -757,7 +777,7 @@ const PROJECTS=[
 ];
 
 const SKILLS=[
- {t:'Agentic AI & LLMs',ac:'var(--cyan)',d:'Agents that call tools, remember context and act.',s:['AI Agents','Multi-agent','Tool Calling','Prompt Engineering','OpenAI','Gemini','LangChain','OpenRouter','Hugging Face']},
+ {t:'Agentic AI & LLMs',ac:'var(--cyan)',d:'Agents that call tools, remember context and act.',s:['AI Agents','Multi-agent','Tool Calling','Prompt Engineering','Structured Outputs','Guardrails','Multilingual Chat','Speech to Text','OpenAI','Gemini','LangChain','OpenRouter','Hugging Face']},
  {t:'RAG & Retrieval',ac:'var(--pink)',d:'Answers grounded in documents, with citations.',s:['RAG','Embeddings','BM25','Pinecone','FAISS','ChromaDB','Evaluation','Arabic NLP']},
  {t:'Automation & Integration',ac:'var(--amber)',d:'Workflows that move data between real systems.',s:['n8n','UiPath','Webhooks','REST APIs','Make','Zapier','Firecrawl','Jina AI']},
  {t:'CRM & Channels',ac:'var(--green)',d:'Where results meet customers and sales teams.',s:['HubSpot','Brevo','Google Sheets','WhatsApp','Telegram','Gmail','Google Drive']},
