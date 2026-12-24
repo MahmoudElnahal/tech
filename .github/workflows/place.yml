@@ -1,0 +1,19 @@
+name: Place page
+on:
+  push:
+    paths: ['.github/workflows/place.yml']
+permissions:
+  contents: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv upload-*.html index.html
+          echo '49ce03fd02f326110bf4bd71e55044f4a4ab6a38fdaf7f1ea8b090fe9a28e32b  index.html' | sha256sum -c
+          git config user.name 'Mahmoud El Nahal'
+          git config user.email '123077289+MahmoudElnahal@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add STAMP and Skylife concept demos'
+          git push
